@@ -1,0 +1,66 @@
+/* KapiSimBody – mapa ciała: kapibara jako schemat linii. Krew to pętla przez serce, nerwy to linia wzdłuż grzbietu. © 2026 CappySoft.pl, licencja MIT */
+(function () {
+'use strict';
+const KB = window.KapiBody, K = window.KapiCore.kit, s = K.s, M = KB.model, clamp = window.KapiCore.clamp;
+
+/* rysunki 24×24, kreska */
+const I = KB.ICON = {
+  heart: 'M12 20C5 15 3 11 3 8a4.5 4.5 0 0 1 9-1.5A4.5 4.5 0 0 1 21 8c0 3-2 7-9 12z', lungs: 'M12 3v8M10 9c-4-1-7 4-7 9 0 3 4 3 7 1zM14 9c4-1 7 4 7 9 0 3-4 3-7 1z', liver: 'M3 9c4-4 14-4 18-2 0 5-5 6-8 8-3 3-10 3-10-6zM12 6v5', pancreas: 'M3 13c1-5 5-4 8-4s6-3 9-2c2 3-1 6-4 6s-5 3-8 4-6 0-5-4z', adrenals: 'M4 15c0-6 4-9 8-9s8 3 8 9c-5-3-11-3-16 0z',
+  kidneys: 'M9 4c-4 0-6 4-6 8s2 8 5 8 2-4 2-5-2-2-2-3 2-2 2-4 0-4-1-4zM15 4c4 0 6 4 6 8s-2 8-5 8-2-4-2-5 2-2 2-3-2-2-2-4 0-4 1-4z', bladder: 'M12 5c5 0 7 4 7 8s-3 6-7 6-7-2-7-6 2-8 7-8zM12 19v3', gut: 'M5 5h11a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h11', muscles: 'M2 12c3-6 6-6 10-6s7 0 10 6c-3 6-6 6-10 6s-7 0-10-6zM8 9c1 2 1 4 0 6M12 8v8M16 9c-1 2-1 4 0 6', skin: 'M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0',
+  hypothalamus: 'M9 5a4 4 0 0 0-5 5 4 4 0 0 0 1 7c1 3 5 3 7 1V6c-1-1-2-1-3-1zM15 5a4 4 0 0 1 5 5 4 4 0 0 1-1 7c-1 3-5 3-7 1M12 6c1-1 2-1 3-1', pituitary: 'M12 3v5M12 8c-4 0-5 3-5 6a5 5 0 0 0 10 0c0-3-1-6-5-6z', brainstem: 'M8 3c0 6 2 9 2 18h4c0-9 2-12 2-18zM9 9h6',
+  meal: 'M4 11h16c0 5-3 8-8 8s-8-3-8-8zM9 7c-1-1 1-2 0-4M14 7c-1-1 1-2 0-4', snack: 'M12 8c-6-3-9 2-7 7s5 6 7 4c2 2 5 1 7-4s-1-10-7-7zM12 8c0-3 1-4 3-5', drink: 'M6 4h12l-2 16H8zM7 10h10', walk: 'M13 4a1.5 1.5 0 1 0 .1 0M12 8l-2 6 4 2v5M10 14l-3 7M12 9l4 3', run: 'M15 4a1.5 1.5 0 1 0 .1 0M13 8l-4 5 5 2-1 6M9 13l-5 4M13 8l4 4h3M7 8l4-1', frostrun: 'M8 4a1.5 1.5 0 1 0 .1 0M7 8l-3 5 5 2-1 5M7 8l4 3M17 6v12M12 9l10 6M22 9l-10 6', frost: 'M12 2v20M3.5 7l17 10M20.5 7l-17 10M9 4l3 2 3-2M9 20l3-2 3 2',
+  heat: 'M12 8a4 4 0 1 0 .1 0M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M5 19l2-2', pond: 'M2 15c3-3 6 3 9 0s6 3 11 0M2 20c3-3 6 3 9 0s6 3 11 0M7 11c0-5 3-7 7-7 3 0 4 3 4 7', bath: 'M3 12h18c0 5-3 8-9 8s-9-3-9-8zM8 9c-2-2 2-3 0-6M13 9c-2-2 2-3 0-6', blanket: 'M4 5h16v14H4zM4 10h16M4 15h16M9 5v14M15 5v14', test: 'M6 3h9l4 4v14H6zM9 11h7M9 15h5', fright: 'M13 2L4 14h7l-2 8 10-13h-7z', calm: 'M3 9h10c4 0 4-5 1-5M3 13h15c4 0 4 6 0 5M3 17h8', nap: 'M4 5h7l-7 8h7M14 11h6l-6 8h6', dive: 'M2 7c3-3 6 3 9 0s6 3 11 0M12 11v9M8 16l4 4 4-4', fever: 'M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM17 6h3M17 10h3', feast: 'M2 17h20M4 17c0-6 4-9 8-9s8 3 8 9M12 8V5M5 21h14', wc: 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z',
+  play: 'M7 4l13 8-13 8z', pause: 'M7 4v16M17 4v16', back: 'M5 4v16M20 4L8 12l12 8z', end: 'M19 4v16M4 4l12 8-12 8z', x: 'M5 5l14 14M19 5L5 19', big: 'M3 5h18v11H3zM8 21l4-5 4 5', help: 'M9 9c0-5 7-4 6 0-1 2-3 2-3 5M12 18v.5', star: 'M12 3l3 6 6 1-4.5 4.5 1 6.5L12 18l-5.5 3 1-6.5L3 10l6-1z'
+};
+KB.icon = (n, c) => s('svg', { viewBox: '0 0 24 24', class: 'ic ' + (c || ''), 'aria-hidden': 'true' }, s('path', { d: I[n] || I.help }));
+
+/* stacje */
+const ST = { hypothalamus: [706, 116, 't'], pituitary: [752, 182, 'r'], brainstem: [640, 142, 't'], heart: [600, 302, 'r'], lungs: [505, 232, 'b'], adrenals: [390, 232, 'b'], kidneys: [282, 232, 'b'], bladder: [282, 312, 'r'], gut: [255, 380, 'b'], pancreas: [365, 380, 'b'], liver: [475, 380, 'b'], muscles: [668, 408, 'l'], skin: [142, 250, 'r'] };
+/* pętla krwi zgodnie z ruchem wskazówek zegara, od serca w dół */
+const rr = (x0, y0, x1, y1, r) => { const p = [], line = (ax, ay, bx, by) => { const n = Math.max(2, Math.round(Math.hypot(bx - ax, by - ay) / 4)); for (let i = 0; i < n; i++) p.push([ax + (bx - ax) * i / n, ay + (by - ay) * i / n]); }, arc = (cx, cy, a) => { for (let i = 0; i < 14; i++) { const t = a + i / 14 * Math.PI / 2; p.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); } }; line(x1, 302, x1, y1 - r); arc(x1 - r, y1 - r, 0); line(x1 - r, y1, x0 + r, y1); arc(x0 + r, y1 - r, Math.PI / 2); line(x0, y1 - r, x0, y0 + r); arc(x0 + r, y0 + r, Math.PI); line(x0 + r, y0, x1 - r, y0); arc(x1 - r, y0 + r, -Math.PI / 2); line(x1, y0 + r, x1, 302); return p; };
+const LOOP = rr(196, 232, 600, 380, 42), near = (x, y) => { let b = 0, d = 1e9; LOOP.forEach((q, i) => { const e = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (e < d) { d = e; b = i; } }); return b; };
+/* odgałęzienia krwi dla stacji poza pętlą */
+const SPUR = { pituitary: [[600, 262], [664, 262], [752, 200]], muscles: [[600, 340], [668, 408]], skin: [[196, 304], [142, 250]] };
+const dense = pts => { const o = []; for (let i = 0; i + 1 < pts.length; i++) { const [a, b] = [pts[i], pts[i + 1]], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4)); for (let j = 0; j < n; j++) o.push([a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]); } o.push(pts[pts.length - 1]); return o; };
+const blood = (a, b) => { const sa = SPUR[a], sb = SPUR[b], pa = sa ? sa[0] : ST[a], pb = sb ? sb[0] : ST[b]; let i = near(pa[0], pa[1]); const e = near(pb[0], pb[1]), out = sa ? dense(sa).reverse() : []; do { out.push(LOOP[i]); i = (i + 1) % LOOP.length; } while (i !== e); return sb ? out.concat(dense(sb)) : out.concat([LOOP[e]]); };
+/* nerwy: rdzeń wzdłuż grzbietu i gałęzie w dół */
+const N0 = 142, nerve = (a, b) => { const p = [ST[a].slice(0, 2)]; if (a === 'hypothalamus') p.push([680, N0], [640, N0]); if (b === 'muscles') p.push([640, 200], [640, 380], [668, 408]); else if (b === 'skin') p.push([172, N0], [142, 172], [142, 250]); else if (b === 'heart') p.push([586, N0], [586, 290], [600, 302]); else p.push([ST[b][0], N0], ST[b].slice(0, 2)); return p; };
+const D = p => 'M' + p.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L');
+
+const BODY = 'M118 262C104 176 176 104 318 98C420 90 520 100 588 96C616 90 632 70 654 62C652 44 664 32 680 36C692 40 696 50 692 60C740 62 800 84 846 104C868 116 872 158 864 190C858 216 828 224 800 226C768 230 744 250 734 284C726 330 724 360 722 400L724 474C724 490 646 490 644 474L640 436C560 450 440 450 356 442L352 474C350 490 262 490 258 474L250 436C168 424 126 350 118 262Z';
+
+KB.Map = function (host, pick) {
+  const g = {}, stations = {}, dots = [], nerves = [], drops = [];
+  const svg = s('svg', { viewBox: '60 10 840 500', class: 'map', role: 'group', 'aria-label': 'Mapa ciała kapibary|Map of the capybara body' });
+  svg.append(g.sky = s('rect', { x: 60, y: 10, width: 840, height: 500, class: 'sky' }), s('path', { d: 'M60 488H900', class: 'ground' }), g.water = s('path', { d: 'M60 400q35-16 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0V510H60z', class: 'pondw', opacity: 0 }), g.weather = s('g', { class: 'weather' }));
+  g.capy = s('g', { class: 'capy' }, s('path', { d: 'M360 420l4 58c0 12 72 12 74 0l4-52zM560 430l4 48c0 12 62 12 64 0l8-60z', class: 'far' }), s('path', { d: 'M628 78C618 58 624 42 640 44C654 46 660 58 658 74z', class: 'far' }), s('path', { d: BODY, class: 'fur' }), s('path', { d: 'M664 62c0-10 6-14 13-11', class: 'face' }), g.blush = s('path', { d: BODY, class: 'blush' }), g.coat = s('path', { d: 'M150 330C150 210 210 118 330 104C400 98 480 104 560 104L560 330Q520 350 480 330T400 330 320 330 240 330 150 330Z', class: 'coat' }), s('circle', { cx: 790, cy: 118, r: 6, class: 'eye' }), s('path', { d: 'M852 128c6 2 8 8 6 12M838 196c-10 6-22 6-32 2', class: 'face' }));
+  svg.append(g.capy);
+  const net = s('g', { class: 'net' }); svg.append(net);
+  net.append(s('path', { d: D(LOOP) + 'Z', class: 'blood' })); for (const k in SPUR) net.append(s('path', { d: D(SPUR[k]), class: 'blood thin' }));
+  net.append(s('path', { d: `M${ST.kidneys[0]} ${ST.kidneys[1]}V${ST.bladder[1]}`, class: 'pipe' }));
+  [['hypothalamus', 'skin'], ['hypothalamus', 'adrenals'], ['hypothalamus', 'heart'], ['brainstem', 'lungs'], ['hypothalamus', 'muscles']].forEach(([a, b]) => net.append(s('path', { d: D(nerve(a, b)), class: 'nerve' })));
+  net.append(s('text', { x: 420, y: 312, class: 'cap' }, 'krew →|blood →'), s('text', { x: 300, y: 132, class: 'cap' }, 'nerwy|nerves'));
+  for (const k in M.signals) { const d = M.signals[k]; d.to.forEach(to => {
+    if (d.kind === 'nerve') { const p = nerve(d.from, to), e = s('path', { d: D(p), class: 'spark', stroke: d.color, opacity: 0 }), dot = s('circle', { r: 7, fill: d.color, opacity: 0 }); net.append(e, dot); nerves.push({ k, e, dot, p: dense(p) }); }
+    else { const p = blood(d.from, to); for (let i = 0; i < 8; i++) { const e = s('circle', { r: 6.5, fill: d.color, class: 'horm', opacity: 0 }); net.append(e); dots.push({ k, e, p, i, r: (i * 5) % 8 }); } }
+  }); }
+  for (const k in ST) { const [x, y, side] = ST[k], c = s('g', { class: 'st', tabindex: 0, role: 'button', transform: `translate(${x} ${y})`, 'aria-label': M.parts[k].name, onclick: () => pick(k), onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); pick(k); } } }, s('circle', { r: 23, class: 'halo' }), s('circle', { r: 19, class: 'disc' }), s('g', { transform: 'translate(-12 -12)' }, s('path', { d: I[k], class: 'glyph' })), s('text', { x: side === 'r' ? 27 : side === 'l' ? -27 : 0, y: side === 't' ? -28 : side === 'b' ? 37 : 5, 'text-anchor': side === 'r' ? 'start' : side === 'l' ? 'end' : 'middle' }, M.parts[k].name)); stations[k] = c; svg.append(c); }
+  for (let i = 0; i < 14; i++) { const e = s('path', { d: 'M0-7C4-1 5 1 5 3a5 5 0 0 1-10 0c0-2 1-4 5-10z', class: 'drop', opacity: 0 }); drops.push({ e, x: 160 + i * 41, y: 108 + (i * 37 % 26), p: (i * 0.37) % 1 }); svg.append(e); }
+  for (let i = 0; i < 26; i++) g.weather.append(s('circle', { r: 2.5 + i % 3, class: 'snow' })); g.weather.append(s('g', { class: 'sun', transform: 'translate(118 72)' }, s('circle', { r: 26 }), s('path', { d: 'M0-42V-33M0 33V42M-42 0H-33M33 0H42M-30-30l6 6M24 24l6 6M30-30l-6 6M-24 24l-6 6' })));
+  const snow = [...g.weather.querySelectorAll('.snow')], sun = g.weather.querySelector('.sun'); host.replaceChildren(svg);
+  let clock = 0; const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  this.select = id => { for (const k in stations) stations[k].classList.toggle('sel', k === id); };
+  /* o: sim, wall – sekundy od poprzedniej klatki, speed – minuty modelu na sekundę, seen(k) – czy wolno pokazać sygnał, loops */
+  this.paint = o => {
+    const v = o.sim.v, run = o.playing ? 1 : 0, slow = o.speed < 0.02; clock += o.wall * run * (slow ? 0.12 : 1) * (calm.matches ? 0.4 : 1);
+    for (const d of dots) { const lv = o.seen(d.k) ? v[d.k] : 0, on = clamp(lv * 8 - d.r, 0, 1); if (on > 0) { const f = (clock * 260 / (d.p.length * 4) + d.i / 8) % 1, q = d.p[Math.floor(f * (d.p.length - 1))]; d.e.setAttribute('cx', q[0].toFixed(1)); d.e.setAttribute('cy', q[1].toFixed(1)); } const op = on.toFixed(2); if (d.op !== op) d.e.setAttribute('opacity', d.op = op); }
+    for (const n of nerves) { const lv = o.seen(n.k) ? clamp(v[n.k], 0, 1) : 0, op = (lv < 0.04 ? 0 : 0.25 + lv * 0.75).toFixed(2); if (n.op !== op) { n.e.setAttribute('opacity', n.op = op); n.dot.setAttribute('opacity', op > 0 ? 1 : 0); } if (lv >= 0.04) { const f = (clock * (slow ? 7 : 1.6) + 0.1) % 1, q = n.p[Math.floor(f * (n.p.length - 1))]; n.dot.setAttribute('cx', q[0].toFixed(1)); n.dot.setAttribute('cy', q[1].toFixed(1)); } }
+    for (const k in stations) { let a = 0, col = ''; if (!o.hide) for (const r of o.rulesOf[k]) { const x = r.always ? 0 : o.sim.act[r.id] || 0; if (x > a) { a = x; col = KB.LOOPS[[].concat(r.loop)[0]] ? KB.LOOPS[[].concat(r.loop)[0]].color : '#495057'; } } const e = stations[k], w = Math.round(a * 10); if (e._w !== w + col) { e._w = w + col; e.style.setProperty('--on', col || 'transparent'); e.firstChild.setAttribute('opacity', w ? 0.35 + w * 0.05 : 0); e.firstChild.setAttribute('r', 21 + w * 0.8); } const off = o.loops && !o.rulesOf[k].some(r => !r.loop || [].concat(r.loop).some(l => o.loops.includes(l))); e.classList.toggle('dim', !!off); }
+    g.blush.setAttribute('fill', v.wide > v.narrow ? '#e64980' : '#dbe4ff'); g.blush.setAttribute('opacity', (Math.max(v.wide * 0.35, v.narrow * 0.55)).toFixed(2)); g.coat.setAttribute('opacity', (v.coat * 0.75).toFixed(2));
+    const sh = v.shiver * run * (calm.matches ? 0 : 1); g.capy.setAttribute('transform', sh > 0.03 ? `translate(${(Math.sin(clock * 70) * 4 * sh).toFixed(1)} 0)` : '');
+    drops.forEach((d, i) => { const on = clamp(v.sweat * 14 - i * 0.8, 0, 1), f = (clock * 0.7 + d.p) % 1; d.e.setAttribute('opacity', (on * (1 - f)).toFixed(2)); if (on) d.e.setAttribute('transform', `translate(${d.x} ${d.y + f * 46})`); });
+    const cold = clamp((50 - v.ambient) / 45, 0, 1), hot = clamp((v.ambient - 50) / 45, 0, 1); g.sky.style.fill = cold > 0.02 ? `rgba(116,169,232,${(cold * 0.42).toFixed(2)})` : `rgba(255,170,60,${(hot * 0.38).toFixed(2)})`; sun.setAttribute('opacity', hot.toFixed(2)); g.water.setAttribute('opacity', clamp(v.wet, 0, 1).toFixed(2)); g.water.setAttribute('transform', `translate(0 ${(-190 * clamp(v.dive, 0, 1)).toFixed(0)})`);
+    snow.forEach((c, i) => { const f = (clock * (0.10 + (i % 5) * 0.02) + i * 0.137) % 1; c.setAttribute('opacity', cold > 0.3 ? cold.toFixed(2) : 0); c.setAttribute('cx', (70 + (i * 97) % 820 + Math.sin(f * 9 + i) * 12).toFixed(0)); c.setAttribute('cy', (15 + f * 480).toFixed(0)); });
+  };
+};
+})();
