@@ -1,5 +1,7 @@
 # CappySimBody
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappySimBody na CappySoft.pl](https://cappysoft.pl/2026/12/25/cappysimbody/)
+
 **Organizm kapibary jako układ reguł.** Narządy wysyłają sygnały, hormony płyną z krwią, nerwy działają w ułamku sekundy, a organizm sam wraca do równowagi. Aż ktoś po cichu zepsuje jedną regułę. Działa w przeglądarce, bez instalacji, konta i internetu, po polsku i po angielsku. Dla klas 7–8 i szkoły średniej.
 
 **Uruchom:** otwórz `index.html` albo jednoplikową wersję `dist/CappySimBody.html`.
