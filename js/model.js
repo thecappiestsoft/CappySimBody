@@ -1,4 +1,4 @@
-/* KapiSimBody – model organizmu. Skala 0–100 jest umowna: 50 to zwykły stan. Czas w minutach od północy. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimBody – model organizmu. Skala 0–100 jest umowna: 50 to zwykły stan. Czas w minutach od północy. © 2026 CappySoft.pl, licencja MIT */
 (function (root) {
 'use strict';
 const KB = root.KapiBody = root.KapiBody || {}, R = [];
@@ -147,7 +147,7 @@ KB.MODES = { off: 'nie działa|does not work', weak: 'działa za słabo|works to
 KB.FAULTS = []; R.forEach(r => (r.fault || []).forEach(mode => KB.FAULTS.push({ rule: r.id, mode })));
 KB.T0 = 360; KB.T1 = 1320; KB.fmtT = t => { t = Math.round(t); return String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(((t % 60) + 60) % 60).padStart(2, '0'); };
 /* pętla może mieć kilka linii: tętno działa, gdy włączony jest stres albo oddech */
-KB.trace = opt => root.KapiCore.trace(KB.model, Object.assign({ t0: KB.T0, t1: KB.T1 }, opt));
+KB.trace = opt => root.CappyCore.trace(KB.model, Object.assign({ t0: KB.T0, t1: KB.T1 }, opt));
 KB.shown = loops => Object.keys(q).filter(k => !q[k].hidden && (!loops || [].concat(q[k].loop).some(l => loops.includes(l))));
 if (typeof module !== 'undefined') module.exports = KB;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>KapiSimBody – organizm kapibary jako układ reguł</title>
-  <meta name="description" content="KapiSimBody – symulator homeostazy w przeglądarce: hormony, nerwy, wykresy z polem normy, 30 zadań i szukanie zepsutej reguły. Za darmo, bez konta. © 2026 CappySoft.pl">
+  <title>CappySimBody – organizm kapibary jako układ reguł</title>
+  <meta name="description" content="CappySimBody – symulator homeostazy w przeglądarce: hormony, nerwy, wykresy z polem normy, 30 zadań i szukanie zepsutej reguły. Za darmo, bez konta. © 2026 CappySoft.pl">
   <meta name="theme-color" content="#14213d">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxNDIxM2QiLz48cmVjdCB4PSIxMiIgeT0iMTkiIHdpZHRoPSI0MCIgaGVpZ2h0PSIyOCIgcng9IjEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTkiIHI9IjciIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmN2EyZiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iNDQiIGN5PSIxOSIgcj0iNyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTY0OTgwIiBzdHJva2Utd2lkdGg9IjUiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjQ3IiByPSI3IiBmaWxsPSIjZmZmIiBzdHJva2U9IiM0ZGFiZjciIHN0cm9rZS13aWR0aD0iNSIvPjwvc3ZnPgo=" type="image/svg+xml">
   <style>
-/* KapiSimBody – wygląd planu linii: białe tło, grube kolorowe linie, granatowe tablice. */
+/* CappySimBody – wygląd planu linii: białe tło, grube kolorowe linie, granatowe tablice. */
 :root{--bg:#eef1f5;--pan:#fff;--ink:#14213d;--dim:#53607a;--line:#cfd6e2;--soft:#e4e9f1;--band:#dde3ec;--ref:#6b7789;--navy:#14213d;--sun:#ffd43b;--ok:#2b8a3e;--bad:#c92a2a;--focus:#1864ab;--mono:"Cascadia Mono",Consolas,Menlo,monospace;color:var(--ink);font:16px/1.45 Bahnschrift,"DIN Alternate","Avenir Next","Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
@@ -68,14 +68,14 @@ footer{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;pa
 </style>
 </head>
 <body>
-  <header class="top"><h1><span class="roundel" aria-hidden="true"></span>Kapi<b>SimBody</b></h1><nav id="nav"></nav><div id="tools"></div></header>
+  <header class="top"><h1><span class="roundel" aria-hidden="true"></span>Cappy<b>SimBody</b></h1><nav id="nav"></nav><div id="tools"></div></header>
   <main id="lab" class="lab"></main>
   <main id="page" class="page" hidden></main>
   <footer><span id="note"></span><span>© 2026 <a href="https://cappysoft.pl" target="_blank" rel="noopener">CappySoft.pl</a></span></footer>
   <button type="button" id="fab" class="go" hidden></button>
   <div id="toast" role="status" aria-live="polite"></div>
   <script>
-/* KapiSimCore – silnik reguł dla KapiSimBody i KapiSimPlant. © 2026 CappySoft.pl, licencja MIT
+/* CappySimCore – silnik reguł dla CappySimBody i CappySimPlant. © 2026 CappySoft.pl, licencja MIT
    Model to zwykłe dane: wielkości, sygnały, części z regułami i zdarzenia. Silnik nie zna biologii i nie używa DOM, więc działa też w Node.
 
    model = {
@@ -91,7 +91,7 @@ footer{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;pa
    by: ['x','!y'] mnoży tempo przez x i przez (1 – y); lim: ['a','b'] mnoży przez najmniejszy z czynników (prawo minimum). */
 (function (root) {
 'use strict';
-const KS = root.KapiCore = root.KapiCore || {};
+const KS = root.CappyCore = root.CappyCore || {};
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
 const LN2 = Math.log(2);
 
@@ -211,10 +211,10 @@ if (typeof module !== 'undefined') module.exports = KS;
 
 </script>
   <script>
-/* KapiSimCore – wspólne drobiazgi interfejsu: elementy, dwa języki, zapis, linki, CSV i wykres. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimCore – wspólne drobiazgi interfejsu: elementy, dwa języki, zapis, linki, CSV i wykres. © 2026 CappySoft.pl, licencja MIT */
 (function (root) {
 'use strict';
-const KS = root.KapiCore, K = KS.kit = {};
+const KS = root.CappyCore, K = KS.kit = {};
 K.lang = 'pl';
 /* „po polsku|in English” */
 K.L = s => { if (s == null) return ''; s = String(s); const i = s.indexOf('|'); return i < 0 ? s : K.lang === 'en' ? s.slice(i + 1) : s.slice(0, i); };
@@ -263,7 +263,7 @@ if (typeof module !== 'undefined') module.exports = K;
 
 </script>
   <script>
-/* KapiSimBody – model organizmu. Skala 0–100 jest umowna: 50 to zwykły stan. Czas w minutach od północy. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimBody – model organizmu. Skala 0–100 jest umowna: 50 to zwykły stan. Czas w minutach od północy. © 2026 CappySoft.pl, licencja MIT */
 (function (root) {
 'use strict';
 const KB = root.KapiBody = root.KapiBody || {}, R = [];
@@ -412,14 +412,14 @@ KB.MODES = { off: 'nie działa|does not work', weak: 'działa za słabo|works to
 KB.FAULTS = []; R.forEach(r => (r.fault || []).forEach(mode => KB.FAULTS.push({ rule: r.id, mode })));
 KB.T0 = 360; KB.T1 = 1320; KB.fmtT = t => { t = Math.round(t); return String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(((t % 60) + 60) % 60).padStart(2, '0'); };
 /* pętla może mieć kilka linii: tętno działa, gdy włączony jest stres albo oddech */
-KB.trace = opt => root.KapiCore.trace(KB.model, Object.assign({ t0: KB.T0, t1: KB.T1 }, opt));
+KB.trace = opt => root.CappyCore.trace(KB.model, Object.assign({ t0: KB.T0, t1: KB.T1 }, opt));
 KB.shown = loops => Object.keys(q).filter(k => !q[k].hidden && (!loops || [].concat(q[k].loop).some(l => loops.includes(l))));
 if (typeof module !== 'undefined') module.exports = KB;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
   <script>
-/* KapiSimBody – gotowe dni, zadania i przypadki. Każde zadanie ma wzorcowe rozwiązanie, które sprawdza tools/test.js. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimBody – gotowe dni, zadania i przypadki. Każde zadanie ma wzorcowe rozwiązanie, które sprawdza tools/test.js. © 2026 CappySoft.pl, licencja MIT */
 (function (root) {
 'use strict';
 const KB = root.KapiBody, H = (h, m) => h * 60 + (m || 0), P = s => s.split(' ').filter(Boolean).map(x => { const [t, id] = x.split('='), [h, m] = t.split(':'); return { t: H(+h, +m), id }; });
@@ -438,7 +438,7 @@ KB.DAYS = [
 
 /* warunek: k – wielkość lub sygnał, stat – ok (udział czasu w normie), hi, lo, end, mean, a–b – okno czasu */
 const C = (k, stat, op, v, a, b, text) => ({ k, stat, op, v, a, b, text });
-KB.check = (tr, c) => { const x = root.KapiCore.stats(tr, c.k, c.a, c.b, KB.model.q[c.k] && KB.model.q[c.k].norm)[c.stat]; return { ok: c.op === '>' ? x >= c.v : x <= c.v, x }; };
+KB.check = (tr, c) => { const x = root.CappyCore.stats(tr, c.k, c.a, c.b, KB.model.q[c.k] && KB.model.q[c.k].norm)[c.stat]; return { ok: c.op === '>' ? x >= c.v : x <= c.v, x }; };
 
 const T = KB.TASKS = [];
 /* --- Ułóż dzień --- */
@@ -540,7 +540,7 @@ KB.WEATHER = {
 };
 KB.lizardOk = [40, 60];
 KB.compare = (w, act) => {
-  const KS = root.KapiCore, M = KB.model, W = KB.WEATHER[w], amb = t => KS.clamp(W.f(t / 60), 0, 100), out = { t: [], amb: [], capy: [], liz: [], ec: [], el: [], fit: [] };
+  const KS = root.CappyCore, M = KB.model, W = KB.WEATHER[w], amb = t => KS.clamp(W.f(t / 60), 0, 100), out = { t: [], amb: [], capy: [], liz: [], ec: [], el: [], fit: [] };
   const cool = ['sweat', 'widen', 'shiver', 'tighten', 'sweatCool', 'skinCool', 'shiverHeat', 'skinKeep', 'baseHeat', 'loseHeat', 'gainHeat'];
   const c = new KS.Sim(M, { t0: KB.T0, loops: ['temp'], start: { ambient: amb(KB.T0) } }), l = new KS.Sim(M, { t0: KB.T0, loops: ['temp'], drop: cool, start: { ambient: amb(KB.T0), temp: amb(KB.T0) }, extra: [{ id: 'exchange', part: 'skin', loop: 'temp', do: [{ to: 'temp', pull: 'ambient', rate: 0.028 }] }] }); let ec = 0, el = 0;
   for (let t = KB.T0; t <= KB.T1; t += 2) {
@@ -556,10 +556,10 @@ if (typeof module !== 'undefined') module.exports = KB;
 
 </script>
   <script>
-/* KapiSimBody – mapa ciała: kapibara jako schemat linii. Krew to pętla przez serce, nerwy to linia wzdłuż grzbietu. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimBody – mapa ciała: kapibara jako schemat linii. Krew to pętla przez serce, nerwy to linia wzdłuż grzbietu. © 2026 CappySoft.pl, licencja MIT */
 (function () {
 'use strict';
-const KB = window.KapiBody, K = window.KapiCore.kit, s = K.s, M = KB.model, clamp = window.KapiCore.clamp;
+const KB = window.KapiBody, K = window.CappyCore.kit, s = K.s, M = KB.model, clamp = window.CappyCore.clamp;
 
 /* rysunki 24×24, kreska */
 const I = KB.ICON = {
@@ -625,10 +625,10 @@ KB.Map = function (host, pick) {
 
 </script>
   <script>
-/* KapiSimBody – stan, przebieg i ekran ciała (dzień, piaskownica, diagnoza, zadania). © 2026 CappySoft.pl, licencja MIT */
+/* CappySimBody – stan, przebieg i ekran ciała (dzień, piaskownica, diagnoza, zadania). © 2026 CappySoft.pl, licencja MIT */
 (function () {
 'use strict';
-const KS = window.KapiCore, K = KS.kit, KB = window.KapiBody, M = KB.model, { h, btn, L, $, num, toast } = K, ic = KB.icon, RULE = {}; M.rules.forEach(r => { RULE[r.id] = r; });
+const KS = window.CappyCore, K = KS.kit, KB = window.KapiBody, M = KB.model, { h, btn, L, $, num, toast } = K, ic = KB.icon, RULE = {}; M.rules.forEach(r => { RULE[r.id] = r; });
 const store = KB.store = K.store('kapisimbody', { lang: (navigator.language || 'pl').startsWith('pl') ? 'pl' : 'en', plan: KB.DAYS[0].plan, loops: Object.keys(KB.LOOPS), speed: 5, done: {}, cases: {}, own: [], big: false, seenIntro: false, minis: true });
 /* zapis mógł powstać w innej wersji: bierzemy tylko to, co rozumiemy */
 const cleanPlan = KB.cleanPlan = p => (Array.isArray(p) ? p : []).filter(e => e && Object.prototype.hasOwnProperty.call(M.events, e.id) && Number.isFinite(+e.t)).slice(0, 60).map(e => ({ t: KS.clamp(Math.round(+e.t), KB.T0, KB.T1 - 5), id: e.id }));
@@ -772,7 +772,7 @@ KB.go = (v, arg) => {
   chrome(); scrollTo(0, 0); fab(); const cur = $('nav').querySelector('[aria-current]'); if (cur && $('nav').scrollWidth > $('nav').clientWidth) $('nav').scrollLeft = cur.offsetLeft - 40;
 };
 const chrome = KB.chrome = () => {
-  document.documentElement.lang = K.lang; document.body.classList.toggle('big', store.big); document.title = L('KapiSimBody – organizm kapibary jako układ reguł|KapiSimBody – a capybara body as a system of rules');
+  document.documentElement.lang = K.lang; document.body.classList.toggle('big', store.big); document.title = L('CappySimBody – organizm kapibary jako układ reguł|CappySimBody – a capybara body as a system of rules');
   const cur = S.view === 'lab' ? (S.mode === 'case' ? 'cases' : 'tasks') : S.view; $('nav').replaceChildren(...NAV.map(([v, n]) => btn(n, () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); KB.go(v); }, { 'aria-current': cur === v ? 'page' : null })));
   $('tools').replaceChildren(h('button', { type: 'button', class: 'sq', title: 'Widok na rzutnik|Projector view', 'aria-label': 'Widok na rzutnik|Projector view', 'aria-pressed': store.big, onclick: () => { store.big = !store.big; store.save(); chrome(); S.dirty = true; } }, ic('big')), btn(K.lang === 'pl' ? 'EN' : 'PL', () => { store.lang = K.lang = K.lang === 'pl' ? 'en' : 'pl'; store.save(); relang(); }, { class: 'sq', 'aria-label': K.lang === 'pl' ? 'English version' : 'Wersja polska', lang: K.lang === 'pl' ? 'en' : 'pl' }));
   $('note').textContent = L('Model uproszczony. Liczby są umowne i nie służą do oceny zdrowia.|A simplified model. The numbers are arbitrary and must not be used to judge health.');
@@ -798,10 +798,10 @@ Object.assign(KB, { RULE, buildLine, replan, rulesNow, hist: () => hist });
 
 </script>
   <script>
-/* KapiSimBody – diagnoza, zadania, reguły, jaszczurka i panel nauczyciela. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimBody – diagnoza, zadania, reguły, jaszczurka i panel nauczyciela. © 2026 CappySoft.pl, licencja MIT */
 (function () {
 'use strict';
-const KS = window.KapiCore, K = KS.kit, KB = window.KapiBody, M = KB.model, S = KB.S, { h, s, btn, L, $, num, toast } = K, ic = KB.icon, store = KB.store, badge = KB.badge, P = KB.pages = {};
+const KS = window.CappyCore, K = KS.kit, KB = window.KapiBody, M = KB.model, S = KB.S, { h, s, btn, L, $, num, toast } = K, ic = KB.icon, store = KB.store, badge = KB.badge, P = KB.pages = {};
 const page = (...x) => $('page').replaceChildren(...x.flat().filter(Boolean)), stars = n => h('span', { class: 'stars', role: 'img', 'aria-label': L('Gwiazdki: |Stars: ') + n + '/3' }, [1, 2, 3].map(i => ic('star', i <= n ? 'on' : '')));
 const lvl = n => ['', 'łatwe|easy', 'średnie|medium', 'trudne|hard'][n], plan = p => p.map(e => ({ t: e.t, id: e.id })), shuffle = (a, seed) => { a = a.slice(); let x = seed || 7; for (let i = a.length - 1; i > 0; i--) { x = (x * 16807 + 11) % 2147483647; const j = x % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const nm = k => (M.q[k] || M.signals[k] || M.inputs[k]).name;
@@ -925,20 +925,20 @@ P.teacher = () => {
     h('section', { class: 'panel' }, h('h3', null, 'Klasa jako organizm|The class as a body'), h('p', null, 'Wydrukuj karty ról. Każda osoba albo para dostaje narząd i podnosi kartę, gdy na ekranie zadziała jej reguła. Druga runda: jedna osoba po cichu przestaje reagować, a klasa szuka, kto to.|Print the role cards. Each person or pair gets an organ and raises the card when their rule acts on the screen. Second round: one person quietly stops reacting and the class finds out who.'), h('div', { class: 'row' }, btn('Drukuj karty ról|Print role cards', () => { document.body.classList.add('pcards'); print(); document.body.classList.remove('pcards'); }, { class: 'go' })), h('h3', null, 'Na rzutniku|On a projector'), h('p', null, 'Przycisk z ekranem u góry powiększa napisy i linie. Spacja uruchamia i zatrzymuje czas. Zacznij od jednej pętli i włączaj kolejne.|The screen button at the top enlarges text and lines. The space bar starts and stops time. Begin with one loop and switch on others.'))),
     h('h3', { class: 'sec' }, 'Scenariusze lekcji|Lesson plans'), h('div', { class: 'cols' }, KB.LESSONS.map(x => h('section', { class: 'panel' }, h('h3', null, x.t), h('p', { class: 'dim' }, x.m + ' min'), h('ol', null, x.s.map(y => h('li', null, y)))))),
     h('div', { class: 'cols' }, h('section', { class: 'panel' }, h('h3', null, 'Odpowiedzi do przypadków|Answers to the cases'), h('details', null, h('summary', null, 'Pokaż|Show'), h('ol', null, KB.CASES.map(x => h('li', null, h('b', null, x.title), ': ', KB.RULE[x.fault.rule].name, ' – ', KB.MODES[x.fault.mode]))))), h('section', { class: 'panel' }, h('h3', null, 'Do sprawdzenia przez nauczyciela biologii|For a biology teacher to check'), h('ul', null, KB.REVIEW.map(x => h('li', null, x)))), h('section', { class: 'panel' }, h('h3', null, 'Źródła|Sources'), h('ul', null, KB.SOURCES.map(([n, u, w]) => h('li', null, h('a', { href: u, target: '_blank', rel: 'noopener' }, n), ' – ', w))), h('p', { class: 'dim' }, 'Źródła dotyczą działania reguł. Liczby w modelu są umowne i żadne nie pochodzą z badań lekarskich.|The sources concern how the rules work. The numbers in the model are arbitrary and none come from medical tests.'))),
-    h('div', { class: 'prole', 'aria-hidden': 'true' }, Object.keys(M.parts).map(p => { const rs = M.rules.filter(x => x.part === p && !x.always); return h('article', null, h('h2', null, ic(p), M.parts[p].name), h('p', null, M.parts[p].info), h('b', null, 'Podnieś kartę, gdy:|Raise the card when:'), h('ul', null, (rs.length ? rs : M.rules.filter(x => x.part === p)).map(x => h('li', null, x.name)), p === 'bladder' ? h('li', null, 'Gdy pęcherz jest pełny, pora do toalety|When the bladder is full, it is time for the toilet') : null), h('small', null, 'KapiSimBody · CappySoft.pl · model uproszczony|KapiSimBody · CappySoft.pl · simplified model')); })));
+    h('div', { class: 'prole', 'aria-hidden': 'true' }, Object.keys(M.parts).map(p => { const rs = M.rules.filter(x => x.part === p && !x.always); return h('article', null, h('h2', null, ic(p), M.parts[p].name), h('p', null, M.parts[p].info), h('b', null, 'Podnieś kartę, gdy:|Raise the card when:'), h('ul', null, (rs.length ? rs : M.rules.filter(x => x.part === p)).map(x => h('li', null, x.name)), p === 'bladder' ? h('li', null, 'Gdy pęcherz jest pełny, pora do toalety|When the bladder is full, it is time for the toilet') : null), h('small', null, 'CappySimBody · CappySoft.pl · model uproszczony|CappySimBody · CappySoft.pl · simplified model')); })));
 };
 })();
 
 </script>
   <script>
-/* KapiRoom 1.1 – pokoje klasowe bez kont i bez własnego serwera, w jednym pliku bez zależności.
+/* CappyRoom 1.1 – pokoje klasowe bez kont i bez własnego serwera, w jednym pliku bez zależności.
    Prowadzący (rzutnik) jest źródłem prawdy; uczestnicy dołączają kodem, linkiem albo kodem QR.
    Treść jest szyfrowana między przeglądarkami. Publiczne brokery MQTT widzą tylko szyfrogramy, a gdy sieć pozwala,
    dane idą bezpośrednio (WebRTC). Opis API, modelu bezpieczeństwa i ograniczeń: README.md.
-   Klient MQTT i pomysł z przekaźnikiem: KapiPlanner; generator QR: CappyCad (oba CappySoft.pl, MIT).
+   Klient MQTT i pomysł z przekaźnikiem: CappyPlanner; generator QR: CappyCad (oba CappySoft.pl, MIT).
    Licencja MIT. © 2026 CappySoft.pl */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(); else root.KapiRoom = factory();
+  if (typeof module === 'object' && module.exports) module.exports = factory(); else root.CappyRoom = factory();
 })(typeof self !== 'undefined' ? self : globalThis, function () {
 'use strict';
 const VERSION = '1.1.0';
@@ -1019,7 +1019,7 @@ class Emitter {
   /** nasłuch; zwraca funkcję, która go wyłącza */
   on(ev, fn) { for (const e of ev.split(' ')) { if (!this._l.has(e)) this._l.set(e, new Set()); this._l.get(e).add(fn); } return () => this.off(ev, fn); }
   off(ev, fn) { for (const e of ev.split(' ')) { const s = this._l.get(e); if (s) s.delete(fn); } }
-  emit(ev, arg) { const s = this._l.get(ev); if (s) for (const fn of [...s]) { try { fn(arg); } catch (e) { console.error('KapiRoom:', ev, e); } } }
+  emit(ev, arg) { const s = this._l.get(ev); if (s) for (const fn of [...s]) { try { fn(arg); } catch (e) { console.error('CappyRoom:', ev, e); } } }
 }
 /** zegar, który nie zwalnia w karcie schowanej w tle (Worker); gdy Worker niedostępny – zwykły interwał */
 function ticker(ms, fn) {
@@ -1033,7 +1033,7 @@ function ticker(ms, fn) {
   const iv = setInterval(fn, ms); return () => clearInterval(iv);
 }
 /** zadania asynchroniczne po kolei, żeby wiadomości się nie wyprzedzały */
-const serial = () => { let p = Promise.resolve(); return fn => (p = p.then(fn).catch(e => { if (!e || !/^(Operation|Data|Syntax)Error$/.test(e.name)) console.warn('KapiRoom:', e); })); };
+const serial = () => { let p = Promise.resolve(); return fn => (p = p.then(fn).catch(e => { if (!e || !/^(Operation|Data|Syntax)Error$/.test(e.name)) console.warn('CappyRoom:', e); })); };
 
 /* ============ kryptografia ============ */
 const EC = { name: 'ECDH', namedCurve: 'P-256' }, DS = { name: 'ECDSA', namedCurve: 'P-256' }, SG = { name: 'ECDSA', hash: 'SHA-256' };
@@ -1745,7 +1745,7 @@ class Host extends Emitter {
   _unique(n, me) { const t = new Set([...this._people.values()].filter(p => p !== me).map(p => p.nick && p.nick.toLowerCase())); let k = n; for (let i = 2; t.has(k.toLowerCase()); i++) k = n + ' ' + i; return k; }
   _smallest() { const c = new Map(this._teams.map(t => [t.id, 0])); for (const p of this._people.values()) if (c.has(p.team)) c.set(p.team, c.get(p.team) + 1); return [...c].sort((a, b) => a[1] - b[1])[0][0]; }
   _view(p) { return { id: p.id, nick: p.nick, want: p.want, team: p.team, pilot: p.pilot, role: this._roleOf(p), online: p.on, version: p.ver || '', via: dcOpen(p) ? 'p2p' : 'relay', data: p.data }; }
-  _need(id) { const p = this._people.get(id); if (!p) throw new Error('KapiRoom: nie ma uczestnika ' + id); return p; }
+  _need(id) { const p = this._people.get(id); if (!p) throw new Error('CappyRoom: nie ma uczestnika ' + id); return p; }
 
   /* ---- API: pokój ---- */
   /** kod do pokazania na rzutniku, np. K7MX-4QTR */
@@ -1812,7 +1812,7 @@ class Host extends Emitter {
   /* ---- API: głosowanie ---- */
   /** { question, options: [{ id, text, ... }], seconds, anonymous, pick, allowChange, autoClose, meta, validate(osoba, wybór) } */
   openRound(o) {
-    if (this._round && this._round.open) this.closeRound('replaced'); const opts = (o.options || []).map((x, i) => (typeof x === 'object' ? Object.assign({}, clone(x), { id: String(x.id != null ? x.id : i) }) : { id: String(i), text: String(x) })); if (opts.length < 2 || new Set(opts.map(x => x.id)).size !== opts.length) throw new Error('KapiRoom: runda potrzebuje co najmniej dwóch odpowiedzi o różnych id');
+    if (this._round && this._round.open) this.closeRound('replaced'); const opts = (o.options || []).map((x, i) => (typeof x === 'object' ? Object.assign({}, clone(x), { id: String(x.id != null ? x.id : i) }) : { id: String(i), text: String(x) })); if (opts.length < 2 || new Set(opts.map(x => x.id)).size !== opts.length) throw new Error('CappyRoom: runda potrzebuje co najmniej dwóch odpowiedzi o różnych id');
     this._round = { id: b64(rnd(6)), question: o.question == null ? '' : clone(o.question), options: opts, open: true, startedAt: Date.now(), endsAt: o.seconds ? Date.now() + o.seconds * 1000 : 0, anonymous: !!o.anonymous, pick: Math.max(1, Math.min(opts.length, o.pick || 1)), allowChange: !o.anonymous && o.allowChange !== false, autoClose: !!o.autoClose, meta: clone(o.meta), result: null, votes: new Map(), voted: new Set(), tally: {}, why: '', validate: o.validate || null };
     this._touch('v'); this.emit('round', this.round); return this.round;
   }
@@ -2037,7 +2037,7 @@ return {
 
 </script>
   <script>
-/* KapiSimCore – tryb klasowy na KapiRoom: nauczyciel wysyła przypadek z zepsutą regułą, klasa bada go na telefonach i głosuje. © 2026 CappySoft.pl, licencja MIT
+/* CappySimCore – tryb klasowy na CappyRoom: nauczyciel wysyła przypadek z zepsutą regułą, klasa bada go na telefonach i głosuje. © 2026 CappySoft.pl, licencja MIT
    Usterka zostaje na komputerze prowadzącego aż do odsłonięcia. Telefony dostają tylko warunki i policzony przebieg (same liczby).
    Adapter aplikacji A:
      app, url                     nazwa pokoju i publiczny adres
@@ -2054,7 +2054,7 @@ return {
      home()                       powrót do zwykłej pracy */
 (function (root) {
 'use strict';
-const KS = root.KapiCore;
+const KS = root.CappyCore;
 /* ---------- przebieg w krótkim zapisie: 4096 poziomów, dwa znaki na próbkę ---------- */
 const AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', POS = {}; [...AB].forEach((c, i) => { POS[c] = i; });
 KS.packTrace = (tr, keys) => { const n = tr.t.length, o = { n, t0: tr.t[0], t1: tr.t[n - 1], k: {} }; keys.forEach(k => { let lo = Infinity, hi = -Infinity; for (const x of tr[k]) { if (x < lo) lo = x; if (x > hi) hi = x; } const r = x => Math.round(x * 1e4) / 1e4; if (hi - lo < 1e-6) { o.k[k] = [r(lo), r(lo), '']; return; } let s = ''; for (const x of tr[k]) { const q = Math.round((x - lo) / (hi - lo) * 4095); s += AB[q >> 6] + AB[q & 63]; } o.k[k] = [r(lo), r(hi), s]; }); return o; };
@@ -2069,7 +2069,7 @@ if (typeof module !== 'undefined') module.exports = KS;
 if (typeof document === 'undefined') return;
 
 KS.klasa = A => {
-  const K = KS.kit, { h, btn, L, toast } = K, KR = root.KapiRoom, R = { on: !!KR, host: null, guest: null, cur: null, n: 0, err: '', pick: {}, sel: 'rnd', open: false }; if (!KR) return null;
+  const K = KS.kit, { h, btn, L, toast } = K, KR = root.CappyRoom, R = { on: !!KR, host: null, guest: null, cur: null, n: 0, err: '', pick: {}, sel: 'rnd', open: false }; if (!KR) return null;
   document.head.append(h('style', null, '.kbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 18px;background:#fff;border-bottom:3px solid var(--ink)}.kbar b{font-variant-numeric:tabular-nums}.kbar .sp{flex:1}.kbar button{min-height:44px}.kbars{display:grid;gap:10px;list-style:none;padding:0;margin:0}.kbars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end}.kbars i{grid-column:1/-1;display:block;height:16px;border-radius:4px;background:#8a968f;min-width:3px}.kbars .ok i{background:#2b7a35}.kbars .ok span{font-weight:700}.kone{display:grid;gap:16px}.kbig{font-size:2.6em;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.kform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;align-items:end}.kform label{display:grid;gap:4px;min-width:0}.kform select,.kform button{min-height:46px;width:100%;font-size:16px}.kform button:disabled{opacity:.5;cursor:default}.kerr{color:#9b1c1c}@media(max-width:640px){.kbar{padding:6px 10px;gap:6px 8px}.kbar .sp{flex:1 0 0}.kbar button{padding:4px 10px}.kbar span{font-size:.92em}}@media print{.kbar{display:none}}'));
   const PUB = A.url, local = () => /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:';
   const cfg = () => { const c = { app: A.app, nicks: 'generated', lang: K.lang }, q = new URLSearchParams(location.search); if (location.protocol === 'file:') c.joinUrl = PUB; if (local() && q.has('local')) c.local = true; if (local() && /^\d+$/.test(q.get('broker') || '')) c.brokers = ['ws://127.0.0.1:' + q.get('broker')]; return c; };
@@ -2153,14 +2153,14 @@ KS.klasa = A => {
 
 </script>
   <script>
-/* KapiSimBody – tryb klasowy: co wolno wysłać na telefony i jak pokazać przypadek z gotowego przebiegu. Zasady są w core/klasa.js. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimBody – tryb klasowy: co wolno wysłać na telefony i jak pokazać przypadek z gotowego przebiegu. Zasady są w core/klasa.js. © 2026 CappySoft.pl, licencja MIT */
 (function () {
 'use strict';
-const KS = window.KapiCore, K = KS.kit, KB = window.KapiBody, M = KB.model, S = KB.S, P = KB.pages, { $, h, btn } = K, KEYS = Object.keys(M.q).concat(Object.keys(M.signals)), list = x => [].concat(x || []);
+const KS = window.CappyCore, K = KS.kit, KB = window.KapiBody, M = KB.model, S = KB.S, P = KB.pages, { $, h, btn } = K, KEYS = Object.keys(M.q).concat(Object.keys(M.signals)), list = x => [].concat(x || []);
 const text = (x, n) => typeof x === 'string' ? x.replace(/\|/g, '/').slice(0, n).trim() : '', plan = p => KB.cleanPlan(p).map(e => ({ t: e.t, id: e.id })), rules = loops => M.rules.filter(r => (!r.always || r.fault) && list(r.loop).some(l => loops.includes(l))).map(r => r.id);
 const lab = (pub, o, extra) => { KB.open('case', Object.assign({ loops: pub.loops, plan: plan(pub.plan), palette: pub.probes, head: () => h('div', { class: 'panel story' }, o.brief()) }, extra)); if (extra.faults) { S.solved = true; KB.rebuild(KB.T1); } KB.go('lab'); };
 KB.klasa = KS.klasa && KS.klasa({
-  app: 'kapisimbody', url: 'https://app.cappysoft.pl/KapiSimBody/', keys: KEYS, modes: KB.MODES, go: v => KB.go(v), here: () => S.view === 'klasa', home: () => KB.go('day'), page: (...x) => $('page').replaceChildren(...x.flat(Infinity).filter(Boolean)),
+  app: 'kapisimbody', url: 'https://app.cappysoft.pl/CappySimBody/', keys: KEYS, modes: KB.MODES, go: v => KB.go(v), here: () => S.view === 'klasa', home: () => KB.go('day'), page: (...x) => $('page').replaceChildren(...x.flat(Infinity).filter(Boolean)),
   cases: () => KB.CASES.map((c, i) => ({ id: c.id, name: `${i + 1}. ` + K.L(c.title), c })), mine: () => P.mine ? P.mine() : null, random: () => KB.CASES[Math.floor(Math.random() * KB.CASES.length)],
   pub: c => ({ title: c.own ? text(c.title, 80) : '', story: c.own ? text(c.story, 400) : '', loops: c.loops, plan: plan(c.plan), probes: c.probes || KB.PROBES, rules: rules(c.loops) }),
   clean: p => { if (!p || typeof p !== 'object' || !Array.isArray(p.rules)) return null; return { title: text(p.title, 80) || 'Co się stało z kapibarą?|What happened to the capybara?', story: text(p.story, 400) || 'Jedna reguła w organizmie działa źle. Rób próby, badaj hormony i porównuj z przerywaną linią zdrowej kapibary, a potem wskaż tę regułę.|One rule in the body works badly. Run trials, test hormones and compare with the dashed line of a healthy capybara, then point to that rule.', loops: KB.cleanLoops(p.loops), plan: plan(p.plan), probes: KB.PROBES.filter(x => list(p.probes).includes(x)), rules: p.rules.filter(r => typeof r === 'string' && Object.prototype.hasOwnProperty.call(KB.RULE, r)) }; },

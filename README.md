@@ -1,8 +1,8 @@
-# KapiSimBody
+# CappySimBody
 
 **Organizm kapibary jako układ reguł.** Narządy wysyłają sygnały, hormony płyną z krwią, nerwy działają w ułamku sekundy, a organizm sam wraca do równowagi. Aż ktoś po cichu zepsuje jedną regułę. Działa w przeglądarce, bez instalacji, konta i internetu, po polsku i po angielsku. Dla klas 7–8 i szkoły średniej.
 
-**Uruchom:** otwórz `index.html` albo jednoplikową wersję `dist/KapiSimBody.html`.
+**Uruchom:** otwórz `index.html` albo jednoplikową wersję `dist/CappySimBody.html`.
 
 ## Co jest w środku
 
@@ -28,9 +28,9 @@ Nauczyciel zakłada pokój (panel „Nauczyciel” albo ekran diagnozy), klasa w
 
 - `js/model.js` – wielkości, sygnały, reguły i zdarzenia; `js/content.js` – zadania, przypadki, źródła
 - `js/map.js` – mapa ciała, `js/app.js` – przebieg i ekran, `js/pages.js` – pozostałe ekrany
-- `js/klasa.js` – tryb klasowy, `js/kapi-room.js` – niezmieniona kopia modułu KapiRoom
-- `js/core/` – kopia wspólnego silnika KapiSimCore, tego samego co w KapiSimPlant
+- `js/klasa.js` – tryb klasowy, `js/kapi-room.js` – niezmieniona kopia modułu CappyRoom
+- `js/core/` – kopia wspólnego silnika CappySimCore, tego samego co w CappySimPlant
 - `node tools/test.js` – testy modelu, usterek i zadań
-- `node tools/bundle.js` – buduje `dist/KapiSimBody.html`
+- `node tools/bundle.js` – buduje `dist/CappySimBody.html`
 
 To model uproszczony, a nie narzędzie medyczne. Liczby są umowne i nie odpowiadają wynikom badań. Licencja MIT. © 2026 [CappySoft.pl](https://cappysoft.pl)

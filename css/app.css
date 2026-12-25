@@ -1,4 +1,4 @@
-/* KapiSimBody – wygląd planu linii: białe tło, grube kolorowe linie, granatowe tablice. */
+/* CappySimBody – wygląd planu linii: białe tło, grube kolorowe linie, granatowe tablice. */
 :root{--bg:#eef1f5;--pan:#fff;--ink:#14213d;--dim:#53607a;--line:#cfd6e2;--soft:#e4e9f1;--band:#dde3ec;--ref:#6b7789;--navy:#14213d;--sun:#ffd43b;--ok:#2b8a3e;--bad:#c92a2a;--focus:#1864ab;--mono:"Cascadia Mono",Consolas,Menlo,monospace;color:var(--ink);font:16px/1.45 Bahnschrift,"DIN Alternate","Avenir Next","Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}

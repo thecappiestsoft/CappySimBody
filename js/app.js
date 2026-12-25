@@ -1,7 +1,7 @@
-/* KapiSimBody – stan, przebieg i ekran ciała (dzień, piaskownica, diagnoza, zadania). © 2026 CappySoft.pl, licencja MIT */
+/* CappySimBody – stan, przebieg i ekran ciała (dzień, piaskownica, diagnoza, zadania). © 2026 CappySoft.pl, licencja MIT */
 (function () {
 'use strict';
-const KS = window.KapiCore, K = KS.kit, KB = window.KapiBody, M = KB.model, { h, btn, L, $, num, toast } = K, ic = KB.icon, RULE = {}; M.rules.forEach(r => { RULE[r.id] = r; });
+const KS = window.CappyCore, K = KS.kit, KB = window.KapiBody, M = KB.model, { h, btn, L, $, num, toast } = K, ic = KB.icon, RULE = {}; M.rules.forEach(r => { RULE[r.id] = r; });
 const store = KB.store = K.store('kapisimbody', { lang: (navigator.language || 'pl').startsWith('pl') ? 'pl' : 'en', plan: KB.DAYS[0].plan, loops: Object.keys(KB.LOOPS), speed: 5, done: {}, cases: {}, own: [], big: false, seenIntro: false, minis: true });
 /* zapis mógł powstać w innej wersji: bierzemy tylko to, co rozumiemy */
 const cleanPlan = KB.cleanPlan = p => (Array.isArray(p) ? p : []).filter(e => e && Object.prototype.hasOwnProperty.call(M.events, e.id) && Number.isFinite(+e.t)).slice(0, 60).map(e => ({ t: KS.clamp(Math.round(+e.t), KB.T0, KB.T1 - 5), id: e.id }));
@@ -145,7 +145,7 @@ KB.go = (v, arg) => {
   chrome(); scrollTo(0, 0); fab(); const cur = $('nav').querySelector('[aria-current]'); if (cur && $('nav').scrollWidth > $('nav').clientWidth) $('nav').scrollLeft = cur.offsetLeft - 40;
 };
 const chrome = KB.chrome = () => {
-  document.documentElement.lang = K.lang; document.body.classList.toggle('big', store.big); document.title = L('KapiSimBody – organizm kapibary jako układ reguł|KapiSimBody – a capybara body as a system of rules');
+  document.documentElement.lang = K.lang; document.body.classList.toggle('big', store.big); document.title = L('CappySimBody – organizm kapibary jako układ reguł|CappySimBody – a capybara body as a system of rules');
   const cur = S.view === 'lab' ? (S.mode === 'case' ? 'cases' : 'tasks') : S.view; $('nav').replaceChildren(...NAV.map(([v, n]) => btn(n, () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); KB.go(v); }, { 'aria-current': cur === v ? 'page' : null })));
   $('tools').replaceChildren(h('button', { type: 'button', class: 'sq', title: 'Widok na rzutnik|Projector view', 'aria-label': 'Widok na rzutnik|Projector view', 'aria-pressed': store.big, onclick: () => { store.big = !store.big; store.save(); chrome(); S.dirty = true; } }, ic('big')), btn(K.lang === 'pl' ? 'EN' : 'PL', () => { store.lang = K.lang = K.lang === 'pl' ? 'en' : 'pl'; store.save(); relang(); }, { class: 'sq', 'aria-label': K.lang === 'pl' ? 'English version' : 'Wersja polska', lang: K.lang === 'pl' ? 'en' : 'pl' }));
   $('note').textContent = L('Model uproszczony. Liczby są umowne i nie służą do oceny zdrowia.|A simplified model. The numbers are arbitrary and must not be used to judge health.');

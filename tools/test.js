@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Testy zachowania modelu, zadań i przypadków. Użycie: node tools/test.js – wszystko (części równolegle), albo node tools/test.js model|usterki|tresc */
-const fs = require('fs'), path = require('path'), as = require('assert'), ROOT = path.join(__dirname, '..'), CORE = path.join(ROOT, '..', 'KapiSimCore', 'js'), dev = fs.existsSync(CORE);
+const fs = require('fs'), path = require('path'), as = require('assert'), ROOT = path.join(__dirname, '..'), CORE = path.join(ROOT, '..', 'CappySimCore', 'js'), dev = fs.existsSync(CORE);
 const KS = require(dev ? path.join(CORE, 'engine.js') : '../js/core/engine.js'); const KB = require('../js/model.js'); require('../js/content.js');
 const PART = process.argv[2];
 if (!PART) { const { spawn } = require('child_process'); Promise.all(['model', 'usterki', 'tresc'].map(p => new Promise(ok => { let out = ''; const c = spawn(process.execPath, [__filename, p]); c.stdout.on('data', d => { out += d; }); c.stderr.on('data', d => { out += d; }); c.on('close', code => { console.log(`[${p}]\n${out}`); ok(code); }); }))).then(r => process.exit(r.some(Boolean) ? 1 : 0)); return; }
@@ -46,7 +46,7 @@ if (PART === 'tresc') {
   require(dev ? path.join(CORE, 'klasa.js') : '../js/core/klasa.js'); let A = null; globalThis.window = globalThis; KS.klasa = a => { A = a; return {}; }; KS.kit = { $: () => null, h: () => null, btn: () => null, L: x => x };
   KB.RULE = {}; M.rules.forEach(r => { KB.RULE[r.id] = r; }); Object.assign(KB, { S: {}, pages: {}, cleanPlan: p => p, cleanLoops: l => l });
   require('../js/klasa.js');
-  T('pokój: kopia KapiRoom jest niezmieniona', () => { const f = path.join(ROOT, '..', 'KapiRoom', 'kapi-room.js'); if (fs.existsSync(f)) as.equal(fs.readFileSync(path.join(ROOT, 'js', 'kapi-room.js'), 'utf8'), fs.readFileSync(f, 'utf8')); });
+  T('pokój: kopia CappyRoom jest niezmieniona', () => { const f = path.join(ROOT, '..', 'CappyRoom', 'kapi-room.js'); if (fs.existsSync(f)) as.equal(fs.readFileSync(path.join(ROOT, 'js', 'kapi-room.js'), 'utf8'), fs.readFileSync(f, 'utf8')); });
   T('pokój: dane dla telefonów nie zdradzają usterki', () => KB.CASES.forEach(c => { const pub = A.pub(c), s = JSON.stringify(pub); as.ok(!/fault|"mode"|"id":"c\d/.test(s), s.slice(0, 300)); as.ok(!pub.title && !pub.story); as.ok(pub.rules.includes(c.fault.rule) && pub.rules.length >= 3, c.id + ' ' + pub.rules); as.ok(!('fault' in A.clean(JSON.parse(s)))); }));
   T('pokój: spakowany przebieg jest wierny i mieści się w jednej wiadomości', () => KB.CASES.forEach(c => { const tr = A.run(c, null), z = KS.packTrace(tr, A.keys), s = JSON.stringify(z), o = KS.unpackTrace(JSON.parse(s), A.keys); as.ok(s.length < 60000, c.id + ' ' + s.length); as.ok(!/"(fault|faults|act)"/.test(s)); A.keys.forEach(k => { const span = Math.max(...tr[k]) - Math.min(...tr[k]); tr[k].forEach((x, i) => as.ok(Math.abs(x - o[k][i]) <= span / 4000 + 2e-4, c.id + ' ' + k)); }); }));
 }

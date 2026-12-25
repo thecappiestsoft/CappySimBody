@@ -1,7 +1,7 @@
-/* KapiSimBody – mapa ciała: kapibara jako schemat linii. Krew to pętla przez serce, nerwy to linia wzdłuż grzbietu. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimBody – mapa ciała: kapibara jako schemat linii. Krew to pętla przez serce, nerwy to linia wzdłuż grzbietu. © 2026 CappySoft.pl, licencja MIT */
 (function () {
 'use strict';
-const KB = window.KapiBody, K = window.KapiCore.kit, s = K.s, M = KB.model, clamp = window.KapiCore.clamp;
+const KB = window.KapiBody, K = window.CappyCore.kit, s = K.s, M = KB.model, clamp = window.CappyCore.clamp;
 
 /* rysunki 24×24, kreska */
 const I = KB.ICON = {

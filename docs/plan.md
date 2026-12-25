@@ -1,6 +1,6 @@
-# KapiSimBody – rozbudowany plan
+# CappySimBody – rozbudowany plan
 
-Punkt wyjścia: „Pomysł CappySoft 2026-12-22 – KapiSimBody”. Ten dokument mówi, co dokładnie powstaje.
+Punkt wyjścia: „Pomysł CappySoft 2026-12-22 – CappySimBody”. Ten dokument mówi, co dokładnie powstaje.
 
 ## Myśl przewodnia
 Organizm jako **mapa linii**, jak schemat metra. Każda pętla ma własną linię, kolor i literę (C cukier, T temperatura, W woda, S stres, O oddech), narządy są stacjami, hormony jadą krwią powoli, a sygnał nerwowy przelatuje linią nerwową w ułamku sekundy. Tablica odjazdów pokazuje, które reguły właśnie zadziałały.

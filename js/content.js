@@ -1,4 +1,4 @@
-/* KapiSimBody – gotowe dni, zadania i przypadki. Każde zadanie ma wzorcowe rozwiązanie, które sprawdza tools/test.js. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimBody – gotowe dni, zadania i przypadki. Każde zadanie ma wzorcowe rozwiązanie, które sprawdza tools/test.js. © 2026 CappySoft.pl, licencja MIT */
 (function (root) {
 'use strict';
 const KB = root.KapiBody, H = (h, m) => h * 60 + (m || 0), P = s => s.split(' ').filter(Boolean).map(x => { const [t, id] = x.split('='), [h, m] = t.split(':'); return { t: H(+h, +m), id }; });
@@ -17,7 +17,7 @@ KB.DAYS = [
 
 /* warunek: k – wielkość lub sygnał, stat – ok (udział czasu w normie), hi, lo, end, mean, a–b – okno czasu */
 const C = (k, stat, op, v, a, b, text) => ({ k, stat, op, v, a, b, text });
-KB.check = (tr, c) => { const x = root.KapiCore.stats(tr, c.k, c.a, c.b, KB.model.q[c.k] && KB.model.q[c.k].norm)[c.stat]; return { ok: c.op === '>' ? x >= c.v : x <= c.v, x }; };
+KB.check = (tr, c) => { const x = root.CappyCore.stats(tr, c.k, c.a, c.b, KB.model.q[c.k] && KB.model.q[c.k].norm)[c.stat]; return { ok: c.op === '>' ? x >= c.v : x <= c.v, x }; };
 
 const T = KB.TASKS = [];
 /* --- Ułóż dzień --- */
@@ -119,7 +119,7 @@ KB.WEATHER = {
 };
 KB.lizardOk = [40, 60];
 KB.compare = (w, act) => {
-  const KS = root.KapiCore, M = KB.model, W = KB.WEATHER[w], amb = t => KS.clamp(W.f(t / 60), 0, 100), out = { t: [], amb: [], capy: [], liz: [], ec: [], el: [], fit: [] };
+  const KS = root.CappyCore, M = KB.model, W = KB.WEATHER[w], amb = t => KS.clamp(W.f(t / 60), 0, 100), out = { t: [], amb: [], capy: [], liz: [], ec: [], el: [], fit: [] };
   const cool = ['sweat', 'widen', 'shiver', 'tighten', 'sweatCool', 'skinCool', 'shiverHeat', 'skinKeep', 'baseHeat', 'loseHeat', 'gainHeat'];
   const c = new KS.Sim(M, { t0: KB.T0, loops: ['temp'], start: { ambient: amb(KB.T0) } }), l = new KS.Sim(M, { t0: KB.T0, loops: ['temp'], drop: cool, start: { ambient: amb(KB.T0), temp: amb(KB.T0) }, extra: [{ id: 'exchange', part: 'skin', loop: 'temp', do: [{ to: 'temp', pull: 'ambient', rate: 0.028 }] }] }); let ec = 0, el = 0;
   for (let t = KB.T0; t <= KB.T1; t += 2) {
