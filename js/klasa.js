@@ -5,6 +5,7 @@ const KS = window.CappyCore, K = KS.kit, KB = window.KapiBody, M = KB.model, S =
 const text = (x, n) => typeof x === 'string' ? x.replace(/\|/g, '/').slice(0, n).trim() : '', plan = p => KB.cleanPlan(p).map(e => ({ t: e.t, id: e.id })), rules = loops => M.rules.filter(r => (!r.always || r.fault) && list(r.loop).some(l => loops.includes(l))).map(r => r.id);
 const lab = (pub, o, extra) => { KB.open('case', Object.assign({ loops: pub.loops, plan: plan(pub.plan), palette: pub.probes, head: () => h('div', { class: 'panel story' }, o.brief()) }, extra)); if (extra.faults) { S.solved = true; KB.rebuild(KB.T1); } KB.go('lab'); };
 KB.klasa = KS.klasa && KS.klasa({
+  parts: [['Zadanie|Task', '.lab>.left>.story'], ['Mapa|Map', '.lab>.left>.mapbox,#lens'], ['Próby|Trials', '.lab>.left>.panel:not(.story):not(.mapbox)'], ['Wykresy|Charts', '.lab>.right>:not(#lens)']],
   app: 'kapisimbody', url: 'https://app.cappysoft.pl/CappySimBody/', keys: KEYS, modes: KB.MODES, go: v => KB.go(v), here: () => S.view === 'klasa', home: () => KB.go('day'), page: (...x) => $('page').replaceChildren(...x.flat(Infinity).filter(Boolean)),
   cases: () => KB.CASES.map((c, i) => ({ id: c.id, name: `${i + 1}. ` + K.L(c.title), c })), mine: () => P.mine ? P.mine() : null, random: () => KB.CASES[Math.floor(Math.random() * KB.CASES.length)],
   pub: c => ({ title: c.own ? text(c.title, 80) : '', story: c.own ? text(c.story, 400) : '', loops: c.loops, plan: plan(c.plan), probes: c.probes || KB.PROBES, rules: rules(c.loops) }),
