@@ -19,6 +19,8 @@ Błędy WCAG w axe przed i po poprawkach: 108 → 0. Liczone łącznie na wszyst
 - [x] Każdy wykres wielkości ma opis liczbami (1.1.1)
 - [x] Stan kapibary jest ogłaszany po pauzie i na koniec dnia (4.1.3)
 - [x] Animację zatrzymuje „Pauza” (2.2.2)
+- [x] Wykresy hormonów i sygnałów nerwowych mają opis liczbami (1.1.1)
+- [x] Każdy wykres można czytać punkt po punkcie strzałkami (2.1.1)
 
 ## Do zrobienia
 
@@ -26,7 +28,6 @@ Błędy WCAG w axe przed i po poprawkach: 108 → 0. Liczone łącznie na wszyst
 
 ## Znane ograniczenia
 
-- Wykresy hormonów i sygnałów nerwowych mają tylko nazwę. Ich liczby są w pobieranym pliku CSV.
 - Ruch kropek na mapie jest ozdobą, a zadziałane reguły są na liście „Ostatnio zadziałało”.
 
 ## Zgłaszanie problemów
