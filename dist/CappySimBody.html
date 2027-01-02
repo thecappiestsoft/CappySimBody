@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CappySimBody – organizm kapibary jako układ reguł</title>
+<link rel="canonical" href="https://app.cappysoft.pl/CappySimBody/">
+<style>.cs-o{display:inline-block;margin-left:.75em;padding:4px 0;color:inherit;text-decoration:underline}html[lang|=en] .cs-o>[lang=pl],html:not([lang|=en]) .cs-o>[lang=en]{display:none}</style>
 <meta name="cappy-a11y" content="v1">
   <meta name="description" content="CappySimBody – symulator homeostazy w przeglądarce: hormony, nerwy, wykresy z polem normy, 30 zadań i szukanie zepsutej reguły. Za darmo, bez konta. © 2026 CappySoft.pl">
   <meta name="theme-color" content="#14213d">
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxNDIxM2QiLz48cmVjdCB4PSIxMiIgeT0iMTkiIHdpZHRoPSI0MCIgaGVpZ2h0PSIyOCIgcng9IjEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTkiIHI9IjciIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmN2EyZiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iNDQiIGN5PSIxOSIgcj0iNyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTY0OTgwIiBzdHJva2Utd2lkdGg9IjUiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjQ3IiByPSI3IiBmaWxsPSIjZmZmIiBzdHJva2U9IiM0ZGFiZjciIHN0cm9rZS13aWR0aD0iNSIvPjwvc3ZnPg0K" type="image/svg+xml">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxNDIxM2QiLz48cmVjdCB4PSIxMiIgeT0iMTkiIHdpZHRoPSI0MCIgaGVpZ2h0PSIyOCIgcng9IjEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTkiIHI9IjciIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmN2EyZiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iNDQiIGN5PSIxOSIgcj0iNyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTY0OTgwIiBzdHJva2Utd2lkdGg9IjUiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjQ3IiByPSI3IiBmaWxsPSIjZmZmIiBzdHJva2U9IiM0ZGFiZjciIHN0cm9rZS13aWR0aD0iNSIvPjwvc3ZnPgo=" type="image/svg+xml">
   <style>
 /* CappySimBody – wygląd planu linii: białe tło, grube kolorowe linie, granatowe tablice. */
 :root{--bg:#eef1f5;--pan:#fff;--ink:#14213d;--dim:#53607a;--line:#cfd6e2;--soft:#e4e9f1;--band:#dde3ec;--ref:#6b7789;--navy:#14213d;--sun:#ffd43b;--ok:#2b8a3e;--bad:#c92a2a;--focus:#1864ab;--mono:"Cascadia Mono",Consolas,Menlo,monospace;color:var(--ink);font:16px/1.45 Bahnschrift,"DIN Alternate","Avenir Next","Segoe UI",Roboto,sans-serif}
@@ -82,7 +84,7 @@ main:focus, [role=main]:focus { outline: none; }
   <header class="top"><h1><span class="roundel" aria-hidden="true"></span>Cappy<b>SimBody</b></h1><nav id="nav"></nav><div id="tools"></div></header>
   <main id="lab" class="lab"></main>
   <main id="page" class="page" hidden></main>
-  <footer><span id="note"></span><span>© 2026 <a href="https://cappysoft.pl" target="_blank" rel="noopener">CappySoft.pl</a></span></footer>
+  <footer><span id="note"></span><span>© 2026 <a href="https://cappysoft.pl" target="_blank" rel="noopener">CappySoft.pl</a> <a class="cs-o" href="https://cappysoft.pl/2026/12/25/cappysimbody/" target="_blank" rel="noopener"><span lang="pl">O aplikacji na CappySoft.pl</span><span lang="en">About this app on CappySoft.pl</span></a></span></footer>
   <button type="button" id="fab" class="go" hidden></button>
   <div id="toast" role="status" aria-live="polite"></div>
   <script>
